@@ -19,7 +19,7 @@ const Header = () => {
     );
   });
 
-  const navLinks = ['Home', 'Rooms', 'Restaurant', 'Spa', 'Contact'];
+  const navLinks = ['Inicio', 'Habitaciones', 'Contacto'];
 
   return (
     <header

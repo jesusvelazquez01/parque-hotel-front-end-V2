@@ -3,6 +3,10 @@ import { useRoomContext } from '../context/RoomContext';
 import { hotelRules } from '../constants/data';
 import { useParams } from 'react-router-dom';
 import { FaCheck } from 'react-icons/fa';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 
 
 const RoomDetails = () => {
@@ -25,7 +29,7 @@ const RoomDetails = () => {
 
       <div className='bg-room h-[560px] relative flex justify-center items-center bg-cover bg-center'>
         <div className='absolute w-full h-full bg-black/70' />
-        <h1 className='text-6xl text-white z-20 font-primary text-center'>{name} Details</h1>
+        <h1 className='text-6xl text-white z-20 font-primary text-center'>Detalles de {name}</h1>
       </div>
 
 
@@ -35,26 +39,39 @@ const RoomDetails = () => {
           {/* ⬅️⬅️⬅️ left side ⬅️⬅️⬅️ */}
           <div className='w-full lg:w-[60%] h-full text-justify'>
 
-            <h2 className='h2'>{name}</h2>
-            <p className='mb-8'>{description}</p>
-            <img className='mb-8' src={imageLg} alt="roomImg" />
-
-            <div className='mt-12'>
-              <h3 className='h3 mb-3'></h3>
-              <p className='mb-12'> Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis accusantium sapiente quas quos explicabo, odit nostrum? Reiciendis illum dolor eos dicta. Illum vero at hic nostrum sint et quod porro. </p>
-
-              {/* icons grid */}
-              <div className="grid grid-cols-3 gap-6 mb-12">
-                {
-                  facilities.map((item, index) =>
-                    <div key={index} className='flex items-center gap-x-3 flex-1'>
-                      <div className='text-3xl text-accent'>{<item.icon />}</div>
-                      <div className='text-base'>{item.name}</div>
-                    </div>
-                  )
-                }
-              </div>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className='h2'>{name}</h2>
+              <Badge variant="secondary" className="text-lg px-4 py-2">
+                ${price}/noche
+              </Badge>
             </div>
+            
+            <p className='mb-8 text-muted-foreground'>{description}</p>
+            <img className='mb-8 rounded-lg shadow-lg' src={imageLg} alt="roomImg" />
+
+            <Card className="mt-12">
+              <CardHeader>
+                <CardTitle>Comodidades de la Habitación</CardTitle>
+                <CardDescription>Todo lo que necesitas para una estadía cómoda</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className='mb-8 text-justify'> 
+                  Nuestras habitaciones están diseñadas pensando en tu comodidad y relajación. Disfruta de instalaciones modernas en un entorno natural incomparable, donde cada detalle ha sido cuidadosamente seleccionado para brindarte la mejor experiencia.
+                </p>
+                
+                {/* icons grid */}
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+                  {
+                    facilities.map((item, index) =>
+                      <div key={index} className='flex items-center gap-x-3'>
+                        <div className='text-3xl text-primary'>{<item.icon />}</div>
+                        <div className='text-sm font-medium'>{item.name}</div>
+                      </div>
+                    )
+                  }
+                </div>
+              </CardContent>
+            </Card>
 
           </div>
 
@@ -63,38 +80,48 @@ const RoomDetails = () => {
           <div className='w-full lg:w-[40%] h-full'>
 
             {/* reservation */}
-            <div className='py-8 px-6 bg-accent/20 mb-12'>
+            <Card className="mb-8 sticky top-4">
+              <CardHeader>
+                <CardTitle>Hacer una Reserva</CardTitle>
+                <CardDescription>Selecciona tus fechas e invitados</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className='h-[60px]'><CheckIn /></div>
+                <div className='h-[60px]'><CheckOut /></div>
+                <div className='h-[60px]'><AdultsDropdown /></div>
+                <div className='h-[60px]'><KidsDropdown /></div>
+                
+                <Separator />
+                
+                <div className="flex justify-between items-center text-lg font-semibold">
+                  <span>Total</span>
+                  <span>${price}</span>
+                </div>
+                
+                <Button className="w-full" size="lg">
+                  Reservar Ahora
+                </Button>
+              </CardContent>
+            </Card>
 
-              <div className='flex flex-col space-y-4 mb-4'>
-                <h3>Your Reservation</h3>
-                <div className='h-[60px]'> <CheckIn /> </div>
-                <div className='h-[60px]'> <CheckOut /> </div>
-                <div className='h-[60px]'> <AdultsDropdown /> </div>
-                <div className='h-[60px]'> <KidsDropdown /> </div>
-              </div>
-
-              <button className='btn btn-lg btn-primary w-full'>
-                book now for ${price}
-              </button>
-            </div>
-
-            <div>
-              <h3 className='h3'>Hotel Rules</h3>
-              <p className='mb-6 text-justify'>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi dolores iure fugiat eligendi illo est, aperiam quasi distinctio necessitatibus suscipit nemo provident eaque voluptas earum.
-              </p>
-
-              <ul className='flex flex-col gap-y-4'>
-                {
-                  hotelRules.map(({ rules }, idx) =>
-                    <li key={idx} className='flex items-center gap-x-4'>
-                      <FaCheck className='text-accent' />
-                      {rules}
-                    </li>
-                  )
-                }
-              </ul>
-            </div>
+            <Card>
+              <CardHeader>
+                <CardTitle>Reglas del Hotel</CardTitle>
+                <CardDescription>Por favor revisa nuestras políticas</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul className='flex flex-col gap-y-3'>
+                  {
+                    hotelRules.map(({ rules }, idx) =>
+                      <li key={idx} className='flex items-center gap-x-3 text-sm'>
+                        <FaCheck className='text-primary flex-shrink-0' />
+                        <span>{rules}</span>
+                      </li>
+                    )
+                  }
+                </ul>
+              </CardContent>
+            </Card>
 
           </div>
 

@@ -32,7 +32,7 @@ const Room = ({ room }) => {
               <BsPeople className='text-[18px]' />
             </div>
             <div className='flex gap-x-1'>
-              <div>Max people</div>
+              <div>Personas Maximas</div>
               <div>{maxPerson}</div>
             </div>
           </div>
@@ -57,7 +57,7 @@ const Room = ({ room }) => {
         to={`/room/${id}`}
         className="btn btn-secondary btn-sm max-w-[240px] mx-auto duration-300"
       >
-        Book now from ${price}
+        Reserva ahora ${price}
       </Link>
 
     </div>

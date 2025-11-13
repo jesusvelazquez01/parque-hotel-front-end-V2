@@ -5,7 +5,57 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --background: 40 56% 93%;
+    --foreground: 160 47% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 47% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 47% 15%;
+    --primary: 160 47% 20%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 44% 91%;
+    --secondary-foreground: 160 47% 15%;
+    --muted: 40 44% 91%;
+    --muted-foreground: 0 0% 29%;
+    --accent: 34 48% 68%;
+    --accent-foreground: 160 47% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 34 30% 85%;
+    --input: 34 30% 85%;
+    --ring: 160 47% 20%;
+    --radius: 0.5rem;
+  }
 
+  .dark {
+    --background: 160 47% 15%;
+    --foreground: 40 56% 93%;
+    --card: 160 47% 20%;
+    --card-foreground: 40 56% 93%;
+    --popover: 160 47% 20%;
+    --popover-foreground: 40 56% 93%;
+    --primary: 145 36% 64%;
+    --primary-foreground: 160 47% 15%;
+    --secondary: 0 0% 29%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 29%;
+    --muted-foreground: 145 36% 64%;
+    --accent: 34 48% 68%;
+    --accent-foreground: 160 47% 15%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 29%;
+    --input: 0 0% 29%;
+    --ring: 145 36% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
   html {
     @apply scroll-smooth scroll-pt-6;
   }
@@ -30,7 +80,7 @@
   }
 
   body {
-    @apply font-secondary text-primary;
+    @apply bg-background text-foreground font-secondary;
   }
 
   input::placeholder {
